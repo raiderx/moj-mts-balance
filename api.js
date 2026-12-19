@@ -2,6 +2,8 @@
 const BASE = 'https://moj.mts.rs/hybris';
 const API = `${BASE}/mtscommercewebservices/v2/mtsB2CSelfcare`;
 const CLIENT_ID = 'origami_web_client';
+// доступ к сайту: в Firefox пользователь может его не выдать или отключить
+const ACCESS = { origins: [`${BASE.split('/').slice(0, 3).join('/').replace(/:\d+$/, '')}/*`] };
 // Константы веб-клиента moj.mts.rs (из run.sh)
 const BASIC = 'b3JpZ2FtaV9hdXRoX2NsaWVudDo1TkpAWVdVWnBtMjM=';
 const VERIFIER = 'Agk0KWTDyz8JuNWtBb0UfrvXyqdfgUPHll9xWOyRsp0';

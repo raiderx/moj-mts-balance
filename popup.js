@@ -162,6 +162,9 @@ let renderId = 0;
 async function render() {
   const id = ++renderId;
   $('#monthbar').hidden = tab !== 'total';
+  const allowed = await browser.permissions.contains(ACCESS);
+  if (id !== renderId) return;
+  if (!allowed) return renderNoAccess();
   if (tab === 'login') return renderLogin();
   const s = await load();
   if (!Object.keys(s.numbers).length) return setContent(h('p', { class: 'muted', text: t('noNumbers') }));
@@ -183,6 +186,14 @@ async function renderBalances(id, numbers) {
   const res = await getBalances();
   if (id !== renderId) return;
   for (const r of res) if (cards[r.msisdn]) setBody(cards[r.msisdn], balanceContent(r, numbers[r.msisdn].balance));
+}
+
+function renderNoAccess() {
+  $('#monthbar').hidden = true;
+  setContent(h('form', { onsubmit: (ev) => ev.preventDefault() },
+    h('div', { text: t('noAccess') }),
+    // request() работает только прямо из клика, поэтому без await перед ним
+    h('button', { type: 'button', text: t('grantAccess'), onclick: () => browser.permissions.request(ACCESS).then(render) })));
 }
 
 async function renderLogin() {

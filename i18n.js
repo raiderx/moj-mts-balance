@@ -11,6 +11,7 @@ const I18N = {
     sessionExpired: 'Moguće je da je sesija istekla — prijavite se ponovo preko „+ Broj“.',
     enterNumber: 'MTS broj (npr. 0641234567)', sendSms: 'Pošalji SMS', sending: 'Slanje…', badNumber: 'Proverite broj: npr. 0641234567', smsCodeFor: 'Kod iz SMS-a za',
     confirm: 'Potvrdi', cancel: 'Otkaži', noPending: 'Nema prijave na čekanju',
+    noAccess: 'Proširenje nema pristup sajtu moj.mts.rs.', grantAccess: 'Dozvoli pristup',
   },
   ru: {
     balance: 'Баланс', total: 'Расходы', addNumber: '+ Номер', refresh: 'Обновить', month: 'Месяц',
@@ -21,6 +22,7 @@ const I18N = {
     sessionExpired: 'Возможно, сессия истекла — войдите заново через «+ Номер».',
     enterNumber: 'Номер MTS (напр. 0641234567)', sendSms: 'Отправить SMS', sending: 'Отправляю…', badNumber: 'Проверьте номер: например, 0641234567', smsCodeFor: 'Код из SMS для',
     confirm: 'Подтвердить', cancel: 'Отмена', noPending: 'Нет ожидающего входа',
+    noAccess: 'У расширения нет доступа к сайту moj.mts.rs.', grantAccess: 'Разрешить доступ',
   },
   en: {
     balance: 'Balance', total: 'Spending', addNumber: '+ Number', refresh: 'Refresh', month: 'Month',
@@ -31,6 +33,7 @@ const I18N = {
     sessionExpired: 'The session may have expired — sign in again via “+ Number”.',
     enterNumber: 'MTS number (e.g. 0641234567)', sendSms: 'Send SMS', sending: 'Sending…', badNumber: 'Check the number, e.g. 0641234567', smsCodeFor: 'SMS code for',
     confirm: 'Confirm', cancel: 'Cancel', noPending: 'No pending sign-in',
+    noAccess: 'The extension has no access to moj.mts.rs.', grantAccess: 'Allow access',
   },
 };
 let LANG = 'en';
