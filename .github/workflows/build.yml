@@ -39,6 +39,14 @@ jobs:
         env:
           WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
           WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
-      - run: gh release create "$GITHUB_REF_NAME" moj-mts-balance.zip web-ext-artifacts/*.xpi --generate-notes
+      - name: updates.json для автообновления (update_url в manifest.json)
+        run: |
+          xpi=$(basename web-ext-artifacts/*.xpi)
+          jq --arg link "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$xpi" \
+            '.version as $v | .browser_specific_settings.gecko as $g
+             | {addons: {($g.id): {updates: [{version: $v, update_link: $link,
+                 applications: {gecko: {strict_min_version: $g.strict_min_version}}}]}}}' \
+            manifest.json > updates.json
+      - run: gh release create "$GITHUB_REF_NAME" moj-mts-balance.zip web-ext-artifacts/*.xpi updates.json --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

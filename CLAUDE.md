@@ -12,6 +12,10 @@ A Firefox and Chrome extension (Manifest V3) showing balance, bonuses, add-ons a
 
 There is no package manager, bundler, linter or test suite. Changes are verified by reloading the extension and using the popup.
 
+## Releases
+
+A `v*` tag matching the `manifest.json` version makes `.github/workflows/build.yml` sign the extension (unlisted) and publish a GitHub release. Installed Firefox copies update through `update_url`, which reads `updates.json` from the latest release, so every release must carry that file.
+
 ## Architecture
 
 The popup is the whole extension: there is no background script or content script. `popup.html` loads three classic scripts that share one global scope, in this order:

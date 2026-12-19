@@ -19,7 +19,7 @@ It is not affiliated with MTS and uses the unofficial web API of moj.mts.rs, whi
 ## Installation
 
 **Firefox 140+**: download the signed `.xpi` file from the [latest release](https://github.com/raiderx/moj-mts-balance/releases/latest) and open it in Firefox
-(or `about:addons` → gear icon → "Install Add-on From File"). Installed this way, it does not update itself: download and install each new version the same way.
+(or `about:addons` → gear icon → "Install Add-on From File"). Starting with version 1.1.1, Firefox then installs new releases by itself (to check right away: `about:addons` → gear icon → "Check for Updates"). Chrome does not update an unpacked extension.
 
 If the extension says it has no access to moj.mts.rs, allow it in `about:addons` → Moj MTS Balance → "Permissions".
 
@@ -47,7 +47,7 @@ The tokens give access to your number: never add them to a repository or send th
 1. Raise `version` in `manifest.json` and commit.
 2. Push a tag with the same number, for example `v1.2.0`.
 
-GitHub Actions builds the archive, signs the extension with Mozilla (unlisted channel, secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`) and creates the release.
+GitHub Actions builds the archive, signs the extension with Mozilla (unlisted channel, secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`) and creates the release with `updates.json`, which installed copies read to update themselves.
 
 ## License
 
