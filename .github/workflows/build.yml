@@ -33,6 +33,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: moj-mts-balance
-      - run: gh release create "$GITHUB_REF_NAME" moj-mts-balance.zip --generate-notes
+      # подпись Mozilla для установки вне каталога (unlisted); каждую версию она принимает один раз
+      - run: unzip -q moj-mts-balance.zip -d dist
+      - run: npx --yes web-ext@10 sign --channel=unlisted --source-dir=dist
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+      - run: gh release create "$GITHUB_REF_NAME" moj-mts-balance.zip web-ext-artifacts/*.xpi --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
