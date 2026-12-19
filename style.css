@@ -1,0 +1,24 @@
+:root { color-scheme: light dark; }
+body { width: 380px; min-height: 120px; margin: 0; font: 13px system-ui, sans-serif; }
+nav { display: flex; gap: 4px; padding: 8px; border-bottom: 1px solid #8884; }
+nav button { flex: 1; padding: 5px; cursor: pointer; }
+nav button.active { font-weight: 700; }
+nav #refresh { flex: 0 0 32px; }
+nav select { padding: 4px; }
+#monthbar { padding: 6px 8px 0; }
+main { padding: 8px; }
+.card { border: 1px solid #8884; border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+.card h3 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; }
+.card h3 .x { cursor: pointer; opacity: .5; font-weight: 400; margin-left: 10px; }
+.card h3 .number { margin-left: 6px; font-weight: 400; font-size: 12px; }
+.card h3 input.name { flex: 1; padding: 2px 4px; }
+.muted { opacity: .65; }
+.stamp { margin-top: 4px; font-size: 11px; }
+.err { color: #d33; }
+.soon { color: #d97706; font-weight: 600; }
+ul { margin: 4px 0 0; padding-left: 18px; }
+form { display: flex; flex-direction: column; gap: 8px; }
+input { padding: 6px; font-size: 14px; }
+form input, form button { box-sizing: border-box; height: 34px; }
+form button { font-size: 14px; cursor: pointer; }
+form button:disabled { cursor: default; }
