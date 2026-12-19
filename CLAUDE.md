@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-A Firefox and Chrome extension (Manifest V3) showing balance, bonuses, add-ons and spending for several MTS Serbia numbers, using the unofficial web API of moj.mts.rs. The README and code comments are in Russian.
+A Firefox and Chrome extension (Manifest V3) showing balance, bonuses, add-ons and spending for several MTS Serbia numbers, using the unofficial web API of moj.mts.rs. Code comments are in Russian. `README.md` (English) and `README.ru.md` (Russian) say the same: change both together.
 
 ## Commands
 
